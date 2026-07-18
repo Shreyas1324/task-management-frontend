@@ -45,6 +45,7 @@ export const useTasks = (): UseTasksReturn => {
     try {
       const res = await taskService.createTask({ title, description, completed: false });
       setTasks((prev) => [res.data, ...prev]);
+      setPagination((prev) => prev ? { ...prev, total: prev.total + 1 } : prev);
       toast.success('Task created successfully!');
       return true;
     } catch (err) {
@@ -78,6 +79,7 @@ export const useTasks = (): UseTasksReturn => {
     try {
       await taskService.deleteTask(id);
       setTasks((prev) => prev.filter((t) => t.id !== id));
+      setPagination((prev) => prev ? { ...prev, total: Math.max(0, prev.total - 1) } : prev);
       toast.success('Task deleted.');
       return true;
     } catch (err) {
